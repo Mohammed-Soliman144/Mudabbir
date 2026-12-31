@@ -2255,9 +2255,6 @@ button:focus-visible {
 }
 
 @media screen and (min-width: 40rem) {
-  .statement-card {
-    padding-inline: 0;
-  }
   .statement-card__title {
     font-size: var(--font-md);
     font-weight: var(--font-semi-bold);
