@@ -1352,7 +1352,11 @@ button:focus-visible {
 }
 
 .transaction__table .table__col:first-child {
-  display: table-cell;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 2px;
 }
 
 .transaction__table .table__col {
@@ -1550,9 +1554,6 @@ button:focus-visible {
   }
 
   .transaction__table .table__col:first-child {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
     gap: 15px;
     padding-inline: 8px;
   }
@@ -1613,6 +1614,7 @@ button:focus-visible {
   justify-content: flex-start;
   align-items: stretch;
   gap: 20px;
+  padding-inline: 8px;
 }
 
 .budget-card {
@@ -1629,6 +1631,7 @@ button:focus-visible {
     box-shadow 0.4s ease,
     background-color 0.4s ease;
   position: relative;
+  margin-inline: -6px;
 }
 
 .budget-card:not(:first-child):hover {
@@ -1819,7 +1822,7 @@ button:focus-visible {
 }
 
 .budget-card:not(:first-child) .budget-card__title {
-  font-size: var(--font-md);
+  font-size: var(--font-sm);
   font-weight: var(--font-bold);
 }
 
@@ -1836,15 +1839,16 @@ button:focus-visible {
 }
 
 .budget-card:not(:first-child) .indicator__used {
-  font-size: var(--font-md);
+  font-size: var(--font-xs);
   font-weight: var(--font-bold);
 }
 
 .budget-card:not(:first-child) .indicator__remained {
-  font-size: var(--font-xs);
-  font-weight: var(--font-bold);
+  font-size: 0.625rem;
+  font-weight: var(--font-semi-bold);
   padding: 0 10px;
   border-radius: var(--radius-pill);
+  text-align: center;
 }
 
 .budget-card:nth-child(2) .indicator__remained {
@@ -1865,6 +1869,30 @@ button:focus-visible {
 .budget-card:nth-child(5) .indicator__remained {
   background-color: var(--color-green-550);
   color: #226e3f;
+}
+
+@media screen and (min-width: 40rem) {
+  .budget__card-wrapper {
+    padding-inline: 0;
+  }
+
+  .budget-card {
+    margin-inline: 0;
+  }
+
+  .budget-card:not(:first-child) .budget-card__title {
+    font-size: var(--font-md);
+  }
+
+  .budget-card:not(:first-child) .indicator__used {
+    font-size: var(--font-md);
+  }
+
+  .budget-card:not(:first-child) .indicator__remained {
+    font-size: var(--font-xs);
+    font-weight: var(--font-bold);
+    text-align: start;
+  }
 }
 
 @media screen and (min-width: 48rem) {
@@ -1930,6 +1958,7 @@ button:focus-visible {
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
+  padding-inline: 8px;
 }
 .graph__header {
   width: 100%;
@@ -2054,7 +2083,7 @@ button:focus-visible {
 
 .graph__badge .badge__income::after,
 .graph__badge .badge__expense::after {
-  display: inline-block;
+  display: none;
   position: absolute;
   position-area: top;
   position-try-fallbacks: flip-block;
@@ -2121,6 +2150,16 @@ button:focus-visible {
   opacity: 1;
 }
 
+@media screen and (min-width: 40rem) {
+  .income__graph {
+    padding-inline: 0;
+  }
+  .graph__badge .badge__income::after,
+  .graph__badge .badge__expense::after {
+    display: inline-block;
+  }
+}
+
 /* STATEMENT SECTION - START */
 .statement__card-wrapper {
   display: flex;
@@ -2139,6 +2178,7 @@ button:focus-visible {
   background-color: var(--color-gray-150);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-xs);
+  padding-inline: 8px;
 }
 
 .statement-card:nth-child(3) .statement-card__text {
@@ -2146,8 +2186,9 @@ button:focus-visible {
 }
 .statement-card__title {
   padding-right: 50px;
-  font-size: var(--font-md);
-  font-weight: var(--font-semi-bold);
+  font-size: 0.825rem;
+  font-size: var(--font-sm);
+  font-weight: var(--font-bold);
   position: relative;
 }
 
@@ -2200,15 +2241,34 @@ button:focus-visible {
 }
 
 .title__text {
-  font-size: var(--font-xs);
+  font-size: 0.625rem;
   font-weight: var(--font-semi-bold);
   color: #828a97;
   display: block;
 }
 .statement-card__text {
   margin-right: auto;
-  font-size: var(--font-md);
+  font-size: 0.825rem;
+  /* font-size: var(--font-md); */
   font-weight: var(--font-semi-bold);
+  white-space: nowrap;
+}
+
+@media screen and (min-width: 40rem) {
+  .statement-card {
+    padding-inline: 0;
+  }
+  .statement-card__title {
+    font-size: var(--font-md);
+    font-weight: var(--font-semi-bold);
+  }
+  .title__text {
+    font-size: var(--font-xs);
+  }
+  .statement-card__text {
+    font-size: var(--font-md);
+    white-space: normal;
+  }
 }
 
 @media screen and (min-width: 48rem) {
